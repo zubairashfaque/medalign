@@ -1,0 +1,51 @@
+sft:
+  datasets:
+    - name: medical_meadow_medqa
+      source: medalpaca/medical_meadow_medical_flashcards
+      split: train
+      sample_size: 30000
+      columns:
+        input: input
+        output: output
+    - name: medical_meadow_wikidoc
+      source: medalpaca/medical_meadow_wikidoc
+      split: train
+      sample_size: 10000
+      columns:
+        input: input
+        output: output
+    - name: chatdoctor
+      source: lavita/ChatDoctor-HealthCareMagic-100k
+      split: train
+      sample_size: 20000
+      columns:
+        input: input
+        output: output
+
+rag:
+  corpus:
+    - name: pubmedqa
+      source: qiaojin/PubMedQA
+      subset: pqa_labeled
+      split: train
+      use_for: context_corpus
+
+eval:
+  benchmarks:
+    - name: pubmedqa
+      source: qiaojin/PubMedQA
+      subset: pqa_labeled
+      split: test
+      num_samples: 500
+      task: classification
+      labels: ["yes", "no", "maybe"]
+    - name: medqa
+      source: GBaker/MedQA-USMLE-4-options
+      split: test
+      num_samples: 1273
+      task: multiple_choice
+    - name: medmcqa
+      source: openlifescienceai/medmcqa
+      split: validation
+      num_samples: 6100
+      task: multiple_choice

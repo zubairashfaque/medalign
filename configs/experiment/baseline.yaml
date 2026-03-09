@@ -1,0 +1,19 @@
+defaults:
+  - ../base
+
+experiment:
+  name: baseline
+  description: "Evaluate base Mistral-7B without fine-tuning"
+
+model:
+  base_model: mistralai/Mistral-7B-v0.1
+  checkpoint: null
+
+evaluation:
+  benchmarks:
+    - pubmedqa
+    - medqa
+    - medmcqa
+  batch_size: 8
+  max_new_tokens: 256
+  output_file: reports/benchmark_results.csv

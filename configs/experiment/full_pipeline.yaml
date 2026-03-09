@@ -1,0 +1,34 @@
+defaults:
+  - ../base
+
+experiment:
+  name: full_pipeline
+  description: "Evaluate complete pipeline: SFT + DPO + RAG"
+
+stages:
+  - name: base
+    model:
+      checkpoint: null
+      base_model: mistralai/Mistral-7B-v0.1
+  - name: sft
+    model:
+      checkpoint: models/final/sft
+  - name: dpo
+    model:
+      checkpoint: models/final/dpo
+  - name: dpo_rag
+    model:
+      checkpoint: models/final/dpo
+    rag:
+      enabled: true
+      index_path: data/features/faiss_index
+
+evaluation:
+  benchmarks:
+    - pubmedqa
+    - medqa
+    - medmcqa
+  batch_size: 8
+  max_new_tokens: 256
+  output_file: reports/benchmark_results.csv
+  comparison_chart: reports/figures/pipeline_comparison.png

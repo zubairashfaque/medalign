@@ -1,0 +1,42 @@
+tokenizer:
+  model_name: mistralai/Mistral-7B-v0.1
+  max_length: 2048
+  padding: max_length
+  truncation: true
+  add_special_tokens: true
+
+chat_template:
+  format: chatml
+  system_message: >
+    You are MedAlign, a helpful and accurate medical assistant.
+    Provide evidence-based answers and always recommend consulting
+    a healthcare professional for medical decisions.
+  template: |
+    <|im_start|>system
+    {system}<|im_end|>
+    <|im_start|>user
+    {input}<|im_end|>
+    <|im_start|>assistant
+    {output}<|im_end|>
+
+preprocessing:
+  deduplication:
+    method: minhash
+    threshold: 0.85
+    num_perm: 128
+  filtering:
+    min_length: 50
+    max_length: 4096
+    remove_urls: true
+    remove_html: true
+  cleaning:
+    lowercase: false
+    strip_whitespace: true
+    normalize_unicode: true
+
+splitting:
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  stratify_by: null
+  seed: 42

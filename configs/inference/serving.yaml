@@ -1,0 +1,29 @@
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 1
+  timeout: 120
+
+model:
+  gguf_path: models/exported/gguf/medalign-Q5_K_M.gguf
+  n_ctx: 2048
+  n_gpu_layers: -1
+  n_batch: 512
+
+inference:
+  max_tokens: 512
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 40
+  repeat_penalty: 1.1
+
+rag:
+  enabled: true
+  index_path: data/features/faiss_index
+  top_k: 10
+  rerank_top_k: 5
+  embedding_model: BAAI/bge-large-en-v1.5
+
+rate_limiting:
+  requests_per_minute: 60
+  max_concurrent: 10

@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.serve
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - WANDB_API_KEY=${WANDB_API_KEY}
+    volumes:
+      - ../../models:/app/models:ro
+      - ../../data/features:/app/data/features:ro
+    restart: unless-stopped
+
+  gradio:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.serve
+    ports:
+      - "7860:7860"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ../../models:/app/models:ro
+      - ../../data/features:/app/data/features:ro
+    command: ["python", "scripts/gradio_demo.py", "--port", "7860"]
+    restart: unless-stopped

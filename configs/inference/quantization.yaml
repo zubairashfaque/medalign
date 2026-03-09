@@ -1,0 +1,17 @@
+gguf:
+  source_model: models/final/dpo
+  output_dir: models/exported/gguf
+  levels:
+    - name: Q8_0
+      description: "8-bit quantization, best quality"
+    - name: Q6_K
+      description: "6-bit quantization, good quality"
+    - name: Q5_K_M
+      description: "5-bit quantization, balanced"
+    - name: Q4_K_M
+      description: "4-bit quantization, medium quality"
+    - name: Q4_K_S
+      description: "4-bit quantization, smallest size"
+  calibration:
+    dataset: data/processed/val
+    num_samples: 256

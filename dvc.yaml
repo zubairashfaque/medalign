@@ -1,0 +1,38 @@
+stages:
+  ingest_sft_data:
+    cmd: python scripts/ingest_data.py --type sft --config configs/data/datasets.yaml
+    deps:
+      - scripts/ingest_data.py
+      - src/data/loaders.py
+      - src/data/preprocessing.py
+      - configs/data/datasets.yaml
+    outs:
+      - data/processed/train
+      - data/processed/validation
+      - data/processed/test
+
+  ingest_rag_corpus:
+    cmd: python scripts/ingest_data.py --type rag --config configs/data/datasets.yaml
+    deps:
+      - scripts/ingest_data.py
+      - src/data/loaders.py
+      - configs/data/datasets.yaml
+    outs:
+      - data/external/rag_corpus
+
+  ingest_eval_data:
+    cmd: python scripts/ingest_data.py --type eval --config configs/data/datasets.yaml
+    deps:
+      - scripts/ingest_data.py
+      - src/data/loaders.py
+      - configs/data/datasets.yaml
+    outs:
+      - data/external/eval
+
+  build_index:
+    cmd: python scripts/build_index.py --config configs/base.yaml
+    deps:
+      - scripts/build_index.py
+      - data/external/rag_corpus
+    outs:
+      - data/features/faiss_index
